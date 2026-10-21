@@ -1,10 +1,13 @@
 import React from 'react';
-import { 
-  ShieldAlert, 
-  ShieldCheck, 
-  Wrench, 
+import {
+  ShieldAlert,
+  ShieldCheck,
+  Wrench,
   RefreshCw,
   Zap,
+  Sun,
+  Moon,
+  ChevronRight,
 } from 'lucide-react';
 import { SystemInfo, SystemStatusState } from '../types';
 
@@ -13,105 +16,120 @@ interface NavbarProps {
   onRestartAdmin: () => void;
   onTriggerAutoRepair: () => void;
   isScanning: boolean;
+  isLightTheme: boolean;
+  onToggleTheme: () => void;
+  accentColor: 'blue' | 'red' | 'black';
+  onAccentChange: (color: 'blue' | 'red' | 'black') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   systemInfo,
   onRestartAdmin,
   onTriggerAutoRepair,
-  isScanning
+  isScanning,
+  isLightTheme,
+  onToggleTheme,
+  accentColor,
+  onAccentChange
 }) => {
-  const renderStatusBadge = (status: SystemStatusState) => {
-    switch (status) {
-      case 'Healthy':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Healthy
-          </span>
-        );
-      case 'Warning':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-            <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-            Warning
-          </span>
-        );
-      case 'Critical':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
-            <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-            Critical
-          </span>
-        );
-      case 'Scanning':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-            Scanning
-          </span>
-        );
-      case 'Repairing':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-            <Wrench className="w-3.5 h-3.5 animate-bounce" />
-            Repairing
-          </span>
-        );
-      default:
-        return null;
-    }
+  const statusStyles: Record<SystemStatusState, string> = {
+    Healthy: 'border-emerald-400/20 bg-emerald-400/8 text-emerald-300',
+    Warning: 'border-amber-400/20 bg-amber-400/8 text-amber-300',
+    Critical: 'border-rose-400/20 bg-rose-400/8 text-rose-300',
+    Scanning: 'border-blue-400/20 bg-blue-400/8 text-blue-300',
+    Repairing: 'border-violet-400/20 bg-violet-400/8 text-violet-300',
   };
 
+  const statusLabel: Record<SystemStatusState, string> = {
+    Healthy: 'System ready',
+    Warning: 'Attention needed',
+    Critical: 'Critical status',
+    Scanning: 'Scanning system',
+    Repairing: 'Repair in progress',
+  };
+
+  const status = systemInfo?.systemHealth;
+  const StatusIcon = status === 'Healthy' ? ShieldCheck : status === 'Scanning' ? RefreshCw : status === 'Repairing' ? Wrench : ShieldAlert;
+
   return (
-    <header className="relative z-30 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3 sm:px-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-600">
-          <Wrench className="w-5 h-5 text-white" />
+    <header className="app-topbar relative z-20 flex min-h-[72px] shrink-0 items-center justify-between gap-3 border-b border-slate-800/80 bg-[#0b101a]/95 px-4 sm:px-6 xl:px-8">
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
+          <span>Trust Key</span>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-slate-400">Repair workspace</span>
         </div>
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-base font-bold text-slate-100 tracking-tight">
-              Trust Key Repair Center
-            </h1>
-            <span className="px-2 py-0.5 text-[10px] font-semibold bg-slate-800 text-cyan-400 rounded-md border border-slate-700">
-              WINDOWS TOOLKIT
+        <div className="mt-1 flex items-center gap-3">
+          <h1 className="truncate text-[15px] font-bold tracking-tight text-slate-100 sm:text-base">
+            System maintenance
+          </h1>
+          {status && (
+            <span className={'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ' + statusStyles[status]}>
+              <StatusIcon className={'h-3.5 w-3.5 ' + ((status === 'Scanning' || status === 'Repairing') ? 'animate-spin' : '')} />
+              <span className="hidden sm:inline">{statusLabel[status]}</span>
             </span>
-          </div>
-          <p className="hidden text-xs text-slate-400 sm:block">Windows diagnostics, repair and network tools</p>
+          )}
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
-        {/* System Health Indicator */}
-        {systemInfo && renderStatusBadge(systemInfo.systemHealth)}
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
+          title={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-3 text-[11px] font-semibold text-slate-300 transition hover:border-blue-400/40 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+        >
+          {isLightTheme ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          <span className="hidden sm:inline">{isLightTheme ? 'Dark' : 'Light'} mode</span>
+        </button>
 
-        {/* Administrator Badge */}
+        <div className="hidden items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5 sm:flex" role="group" aria-label="Accent color">
+          {([
+            { id: 'blue' as const, label: 'Blue', color: '#2563eb' },
+            { id: 'red' as const, label: 'Red', color: '#b4232c' },
+            { id: 'black' as const, label: 'Black', color: '#111827' },
+          ]).map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => onAccentChange(option.id)}
+              aria-label={option.label + ' accent'}
+              aria-pressed={accentColor === option.id}
+              title={option.label + ' accent'}
+              className={'h-5 w-5 rounded-full border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ' + (accentColor === option.id ? 'border-white scale-110' : 'border-transparent opacity-75 hover:opacity-100')}
+              style={{ backgroundColor: option.color }}
+            />
+          ))}
+        </div>
         {systemInfo && (
           systemInfo.isAdmin ? (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Administrator Privileges</span>
+            <div className="hidden items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2 md:flex">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              <div>
+                <div className="text-[10px] font-semibold text-slate-200">Administrator</div>
+                <div className="text-[9px] text-slate-500">Elevated permissions</div>
+              </div>
             </div>
           ) : (
             <button
               onClick={onRestartAdmin}
-              className="flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-600/10 px-3 py-1.5 text-xs font-medium text-blue-200 transition-colors hover:bg-blue-600/20"
+              className="hidden items-center gap-1.5 rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-[11px] font-semibold text-amber-200 transition hover:bg-amber-400/10 sm:inline-flex"
             >
-              <ShieldAlert className="w-4 h-4 text-rose-400 animate-pulse" />
-              <span>Restart as Admin</span>
+              <ShieldAlert className="h-4 w-4" />
+              Run as admin
             </button>
           )
         )}
 
-        {/* Auto Repair Fast Trigger */}
         <button
           onClick={onTriggerAutoRepair}
           disabled={isScanning}
-          className="flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-3.5 text-[11px] font-bold text-white shadow-lg shadow-blue-950/30 transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-xs"
         >
-          <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
-          <span>Auto Repair</span>
+          <Zap className="h-4 w-4 fill-current" />
+          <span className="hidden sm:inline">Start Auto Repair</span>
+          <span className="sm:hidden">Auto Repair</span>
         </button>
       </div>
     </header>

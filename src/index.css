@@ -2,29 +2,258 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 @layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
   body {
-    background-color: #020617;
-    color: #f8fafc;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: #080c14;
+    color: #e2e8f0;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid rgba(96, 165, 250, 0.8);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #fff;
   }
 }
 
-/* Custom Scrollbars for Dark Dashboard */
+.app-shell {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(37, 99, 235, 0.055), transparent 34%),
+    #080c14;
+}
+
+.app-content {
+  background:
+    radial-gradient(ellipse at 50% -25%, rgba(30, 64, 175, 0.065), transparent 48%),
+    #080c14;
+  scrollbar-gutter: stable;
+}
+
+.app-sidebar {
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.08);
+}
+
+.app-topbar {
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-page {
+  animation: workspace-enter 240ms ease-out both;
+}
+
+.dashboard-hero {
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+}
+
+.metric-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.012);
+}
+
+.quick-tool {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.quick-tool:active {
+  transform: translateY(0);
+}
+
+@keyframes workspace-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Quiet, compact scrollbars keep dense technician screens readable. */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: rgba(8, 12, 20, 0.9);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
+  background: #293548;
+  border: 2px solid #080c14;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #40516a;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Neutral, low-glare light theme. Blue is the primary accent; red is reserved for warnings. */
+.theme-light.app-shell {
+  color: #172033 !important;
+  background: #edf1f6 !important;
+  color-scheme: light;
+}
+.theme-light .app-content {
+  background: #f3f6fa !important;
+}
+.theme-light .app-sidebar {
+  background: #ffffff !important;
+  border-color: #d9e1ec !important;
+  box-shadow: 5px 0 22px rgba(25, 42, 70, 0.05);
+}
+.theme-light .app-topbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: #d9e1ec !important;
+}
+.theme-light [class*="bg-[#0d1420]"],
+.theme-light [class*="bg-[#101827]"],
+.theme-light [class*="bg-[#111a29]"],
+.theme-light [class*="bg-slate-950"],
+.theme-light [class*="bg-slate-900"],
+.theme-light [class*="bg-slate-800/"],
+.theme-light [class*="bg-slate-800 "] {
+  background-color: #ffffff !important;
+}
+.theme-light [class*="border-slate-800"],
+.theme-light [class*="border-slate-700"] {
+  border-color: #d9e1ec !important;
+}
+.theme-light [class*="text-slate-100"],
+.theme-light [class*="text-slate-200"],
+.theme-light [class*="text-slate-300"] {
+  color: #172033 !important;
+}
+.theme-light [class*="text-slate-400"] {
+  color: #526176 !important;
+}
+.theme-light [class*="text-slate-500"] {
+  color: #65758b !important;
+}
+.theme-light [class*="text-slate-600"],
+.theme-light [class*="text-slate-700"] {
+  color: #7b899c !important;
+}
+.theme-light [class*="from-[#111b2c]"],
+.theme-light [class*="via-[#101827]"],
+.theme-light [class*="to-[#0d1420]"] {
+  background-image: none !important;
+  background-color: #ffffff !important;
+}
+.theme-light .dashboard-hero {
+  box-shadow: 0 8px 28px rgba(25, 42, 70, 0.06);
+}
+.theme-light .metric-card,
+.theme-light .quick-tool {
+  box-shadow: 0 2px 8px rgba(25, 42, 70, 0.035);
+}
+.theme-light [class*="bg-slate-800"] [class*="bg-slate-700"] {
+  background-color: #dce4ee !important;
+}
+.theme-light input,
+.theme-light textarea,
+.theme-light select {
+  background-color: #ffffff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+.theme-light .app-sidebar button[aria-current="page"] {
+  background-color: #e7f0ff !important;
+  color: #1454b8 !important;
+  box-shadow: inset 3px 0 #2563eb;
+}
+.theme-light .app-sidebar button:hover:not([aria-current="page"]) {
+  background-color: #f0f4f9 !important;
+}
+.theme-light .app-shell button:focus-visible {
+  outline-color: #2563eb;
+}
+
+
+/* User-selectable primary accent: blue (default), red, or black/charcoal. */
+.accent-red [class*="bg-blue-600"] { background-color: #b4232c !important; }
+.accent-red [class*="bg-blue-500/"] { background-color: rgba(180, 35, 44, 0.13) !important; }
+.accent-red [class*="text-blue-"] { color: #ef7379 !important; }
+.accent-red [class*="border-blue-"] { border-color: rgba(220, 65, 72, 0.52) !important; }
+.accent-red [class*="ring-blue-"] { --tw-ring-color: #b4232c !important; }
+.accent-red [class*="shadow-blue-"] { --tw-shadow-color: rgba(180, 35, 44, 0.16) !important; }
+.accent-red [class*="hover:bg-blue-"]:hover { background-color: #c62b35 !important; }
+.accent-red .app-sidebar button[aria-current="page"] {
+  background-color: rgba(180, 35, 44, 0.14) !important;
+  color: #fecaca !important;
+  box-shadow: inset 3px 0 #b4232c;
+}
+.theme-light.accent-red .app-sidebar button[aria-current="page"] {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  box-shadow: inset 3px 0 #b4232c;
+}
+.theme-light.accent-red [class*="text-blue-"] { color: #b4232c !important; }
+
+.accent-black [class*="bg-blue-600"] { background-color: #374151 !important; }
+.accent-black [class*="bg-blue-500/"] { background-color: rgba(100, 116, 139, 0.16) !important; }
+.accent-black [class*="text-blue-"] { color: #cbd5e1 !important; }
+.accent-black [class*="border-blue-"] { border-color: #64748b !important; }
+.accent-black [class*="ring-blue-"] { --tw-ring-color: #64748b !important; }
+.accent-black [class*="shadow-blue-"] { --tw-shadow-color: rgba(0, 0, 0, 0.18) !important; }
+.accent-black [class*="hover:bg-blue-"]:hover { background-color: #4b5563 !important; }
+.accent-black .app-sidebar button[aria-current="page"] {
+  background-color: #273244 !important;
+  color: #f1f5f9 !important;
+  box-shadow: inset 3px 0 #94a3b8;
+}
+.theme-light.accent-black .app-sidebar button[aria-current="page"] {
+  background-color: #e5e7eb !important;
+  color: #111827 !important;
+  box-shadow: inset 3px 0 #374151;
+}
+.theme-light.accent-black [class*="text-blue-"] { color: #374151 !important; }
